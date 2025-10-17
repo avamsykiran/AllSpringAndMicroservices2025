@@ -1,0 +1,31 @@
+package com.cts.springdemo;
+
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.web.servlet.MockMvc;
+
+import com.cts.springdemo.api.CourseController;
+import com.cts.springdemo.services.CourseService;
+import com.cts.springdemo.services.StudentService;
+
+@ExtendWith(SpringExtension.class)
+@WebMvcTest(CourseController.class)
+public class CourseControllerUnitTest {
+
+	@Autowired
+	private MockMvc mvc;
+	
+	@MockitoBean
+	private CourseService courseService;
+	
+	@MockitoBean
+	private StudentService studentService;
+	
+	@Test
+	void getAll_test() {
+		
+	}
+}

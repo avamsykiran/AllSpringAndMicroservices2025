@@ -1,0 +1,33 @@
+package com.cts.springdemo;
+
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Bean;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+
+import com.cts.springdemo.repos.CourseRepo;
+import com.cts.springdemo.services.CourseServiceImpl;
+
+@ExtendWith(SpringExtension.class)
+public class CourseServiceImplUnitTest {
+
+	@TestConfiguration
+	static class CourseServiceImplUnitTestConfig {
+				
+		@Bean
+		public CourseServiceImpl CourseServiceImpl() {
+			return new CourseServiceImpl();
+		}
+	}
+	
+	@Autowired
+	CourseServiceImpl courseServiceImpl;
+	
+	@MockitoBean
+	private CourseRepo courseRepo;
+	
+	
+	
+	
+}

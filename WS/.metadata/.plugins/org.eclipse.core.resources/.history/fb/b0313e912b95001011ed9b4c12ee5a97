@@ -1,0 +1,28 @@
+server:
+  port: 9999
+  
+spring:
+  
+  application:
+    name: spring-demo03-rest-api
+  
+  datasource:
+    url: jdbc:h2:file:./studentdata/mydb
+    username: sa
+    password: password
+    driverClassName: org.h2.Driver
+    
+  jpa:
+    databasePlatform: org.hibernate.dialect.H2Dialect
+    properties:
+      hibernate:
+        hbm2ddl:
+          auto: update
+    show-sql: true
+
+management:
+  endpoints:
+    web:   
+      exposure:
+        include:
+        - * 

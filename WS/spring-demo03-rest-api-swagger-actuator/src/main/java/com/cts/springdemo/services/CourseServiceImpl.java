@@ -1,0 +1,69 @@
+package com.cts.springdemo.services;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.cts.springdemo.entities.Course;
+import com.cts.springdemo.exceptions.NotFoundException;
+import com.cts.springdemo.exceptions.InvalidDetailsException;
+import com.cts.springdemo.repos.CourseRepo;
+
+@Service
+public class CourseServiceImpl implements CourseService {
+
+	@Autowired
+	private CourseRepo courseRepo;
+	
+	@Override
+	public List<Course> getAll() {
+		return courseRepo.findAll();
+	}
+
+	@Override
+	public Course getById(long courseId) throws NotFoundException {
+		Optional<Course> courseWrapper = courseRepo.findById(courseId);
+
+		if(!courseWrapper.isPresent()) {
+			throw new NotFoundException("No Course with id: "+courseId+" found!");
+		}
+		
+		return courseWrapper.get();
+	}
+
+	@Override
+	public void removeById(long courseId) throws NotFoundException {
+		if(!courseRepo.existsById(courseId)) {
+			throw new NotFoundException("No Course with id: "+courseId+" found!");
+		}
+		courseRepo.deleteById(courseId);
+	}
+
+	@Override
+	public Course add(Course course) throws InvalidDetailsException {
+		if(course!=null) {
+			
+			if(course.getCourseId()!=null) {
+				throw new InvalidDetailsException("Course Id is expected to be auto-generated");
+			}
+			
+			course = courseRepo.save(course);
+		}
+		return course;
+	}
+
+	@Override
+	public Course modify(Course course) throws NotFoundException {
+		if(course!=null) {
+			if(!courseRepo.existsById(course.getCourseId())) {
+				throw new NotFoundException("No Course with id: "+course.getCourseId()+" found!");
+			}
+			
+			course = courseRepo.save(course);
+		}
+		return course;
+	}
+
+}
